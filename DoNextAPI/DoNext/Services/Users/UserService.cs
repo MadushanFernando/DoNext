@@ -20,7 +20,7 @@ namespace DoNext.Services.Users
             _context = context;
         }
 
-        public async Task<UserResponse> RegisterAsync(CreateUserRequest dto)
+        public async Task<Guid> RegisterAsync(CreateUserRequest dto)
         {
             var existingUser = await _userRepository.GetByUsernameAsync(dto.Username);
 
@@ -49,15 +49,7 @@ namespace DoNext.Services.Users
 
             await _context.SaveChangesAsync();
 
-            var userResponse = new UserResponse
-            {
-                Id = user.Id,
-                Username = user.Username,
-                Email = user.Email,
-                CreatedAtUtc = user.CreatedAtUtc
-            };
-
-            return userResponse;
+            return user.Id;
         }
 
         public async Task<UserResponse> LoginAsync(LoginRequest dto)

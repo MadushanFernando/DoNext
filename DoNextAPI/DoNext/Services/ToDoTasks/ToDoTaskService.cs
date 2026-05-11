@@ -73,7 +73,8 @@ namespace DoNext.Services.ToDoTasks
                 ModifiedById = task.ModifiedById,
                 ModifiedByName = task.ModifiedBy?.Username ?? string.Empty,
 
-                OwnerId = task.OwnerId
+                OwnerId = task.OwnerId,
+                OwnerName = task.Owner?.Username ?? string.Empty,
             };
         }
 
@@ -163,7 +164,8 @@ namespace DoNext.Services.ToDoTasks
                     ModifiedById = t.ModifiedById,
                     ModifiedByName = t.ModifiedBy?.Username ?? string.Empty,
 
-                    OwnerId = t.OwnerId
+                    OwnerId = t.OwnerId,
+                    OwnerName = t.Owner.Username ?? string.Empty,
                 }).ToList(),
 
                 TotalCount = result.TotalCount,

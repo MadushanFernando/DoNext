@@ -43,7 +43,7 @@ namespace DoNext.Controllers
 
             await HttpContext.SignInAsync("CookieAuth", principal);
 
-            return Ok(user);
+            return Ok(user.Id);
         }
 
         [Authorize]
@@ -53,6 +53,27 @@ namespace DoNext.Controllers
             await HttpContext.SignOutAsync("CookieAuth");
 
             return Ok("Logged out successfully");
+        }
+
+        [Authorize]
+        [HttpGet("me")]
+        public IActionResult Me()
+        {
+            var userId = User.FindFirst("UserId")?.Value;
+            var username = User.Identity?.Name;
+            var email = User.FindFirst(ClaimTypes.Email)?.Value;
+
+            if (userId == null)
+            {
+                return Unauthorized();
+            }
+
+            return Ok(new UserResponse
+            {
+                Id = Guid.Parse(userId),
+                Username = username ?? string.Empty,
+                Email = email ?? string.Empty
+            });
         }
     }
 }

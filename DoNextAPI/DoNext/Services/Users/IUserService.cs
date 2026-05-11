@@ -5,7 +5,7 @@ namespace DoNext.Services.Users
 {
     public interface IUserService
     {
-        Task<UserResponse> RegisterAsync(CreateUserRequest dto);
+        Task<Guid> RegisterAsync(CreateUserRequest dto);
 
         Task<UserResponse> LoginAsync(LoginRequest dto);
     }

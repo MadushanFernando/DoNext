@@ -27,6 +27,7 @@ namespace DoNext.Repositories.ToDoTasks
             return await _context.ToDoTasks
                 .Include(t => t.CreatedBy)
                 .Include(t => t.ModifiedBy)
+                .Include(t => t.Owner)
                 .FirstOrDefaultAsync(x => x.Id == id && x.OwnerId == ownerId);
         }
 
@@ -47,6 +48,7 @@ namespace DoNext.Repositories.ToDoTasks
             var tasksQuery = _context.ToDoTasks
                 .Include(t => t.CreatedBy)
                 .Include(t => t.ModifiedBy)
+                .Include(t => t.Owner)
                 .Where(t => t.OwnerId == ownerId);
 
             if (!string.IsNullOrWhiteSpace(query.Search))

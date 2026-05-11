@@ -29,5 +29,7 @@
         public string ModifiedByName { get; set; } = string.Empty;
 
         public Guid OwnerId { get; set; }
+
+        public string OwnerName { get; set; } = string.Empty;
     }
 }
