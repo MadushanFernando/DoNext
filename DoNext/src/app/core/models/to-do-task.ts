@@ -37,6 +37,7 @@ export interface ToDoTaskResponse {
   modifiedByName: string;
 
   ownerId: string;
+  ownerName: string;
 }
 
 export interface UpdateToDoTaskRequest {

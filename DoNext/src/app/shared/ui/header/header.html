@@ -5,12 +5,12 @@
       DoNext
     </div>
 
-    <button
-      class="text-sm hover:opacity-80 transition"
-      (click)="logout()"
-    >
+    @if (userState.isLoggedIn()) {
+    <button class="text-sm hover:opacity-80 transition" (click)="logout()">
       Logout
     </button>
+    }
+
 
   </div>
 </header>

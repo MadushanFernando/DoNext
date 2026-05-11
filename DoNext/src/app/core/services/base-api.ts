@@ -10,7 +10,7 @@ import { Injectable } from '@angular/core';
 export class BaseApi {
   protected http = inject(HttpClient);
 
-  protected baseUrl = 'https://localhost:7001/api';
+  protected baseUrl = 'https://localhost:7153/api';
 
   protected get<T>(
     endpoint: string,

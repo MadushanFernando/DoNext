@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { UserState } from './core/state/user-state';
 
 @Component({
   selector: 'app-root',
@@ -9,4 +10,9 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   protected title = 'DoNext';
+  constructor(private userState: UserState) {}
+  
+  ngOnInit() {
+    this.userState.checkSession();
+  }
 }

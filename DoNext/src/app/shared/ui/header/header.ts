@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { UserState } from '../../../core/state/user-state';
+import { User } from '../../../core/services/user/user';
 
 @Component({
   selector: 'app-header',
@@ -8,7 +10,16 @@ import { Component } from '@angular/core';
 })
 export class Header {
 
-  logout() {
+  constructor(
+    public userState: UserState,
+    private userService: User
+  ) {
     
+  }
+
+  logout() {
+    this.userService.logout().subscribe(() => {
+      this.userState.logout();
+    });
   }
 }
