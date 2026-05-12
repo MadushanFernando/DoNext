@@ -8,6 +8,7 @@ import { FormDateInput } from '../../../../shared/ui/form-date-input/form-date-i
 import { FormTextareaInput } from '../../../../shared/ui/form-textarea-input/form-textarea-input';
 import { ToDoTask } from '../../../../core/services/to-do-task/to-do-task';
 import { SweetAlert } from '../../../../shared/services/sweet-alert';
+import { CreateTask } from '../../../../core/state/create-task';
 
 @Component({
   selector: 'app-task-form',
@@ -19,6 +20,7 @@ export class TaskForm {
 
   private fb = inject(FormBuilder);
   selectedTask = inject(SelectedTask);
+  createTask = inject(CreateTask);
   todoTaskService = inject(ToDoTask);
   swal = inject(SweetAlert);
   @Input() editTask: boolean = false;
@@ -89,7 +91,7 @@ export class TaskForm {
       this.todoTaskService.create(payload).subscribe({
         next: () => {
           this.swal.success('Task created successfully');
-          this.selectedTask.clear();
+          this.createTask.disable();
         }
       });
     }

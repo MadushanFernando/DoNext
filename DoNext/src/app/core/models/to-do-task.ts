@@ -5,12 +5,23 @@ export interface CreateToDoTaskRequest {
   deadlineUtc?: Date | null;
 }
 
+export enum ToDoTaskSortBy {
+  CreatedDate = 0,
+  Name = 1,
+  Deadline = 2
+}
+
 export interface ToDoTaskQuery {
   search?: string | null;
   completed?: boolean | null;
   availableAfter?: Date | null;
   dueBefore?: Date | null;
-  overDue: boolean;
+
+  sortBy: ToDoTaskSortBy;
+  sortDescending: boolean;
+
+  overDue: boolean | null;
+
   page: number;
   pageSize: number;
 }

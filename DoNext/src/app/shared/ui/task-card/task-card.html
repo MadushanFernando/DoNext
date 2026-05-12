@@ -29,14 +29,14 @@
       <span class="material-symbols-outlined text-[18px] text-teal">
         calendar_today
       </span>
-      <span>{{ formatDate(task.availableFromUtc) }}</span>
+      <span>Start: {{ formatDate(task.availableFromUtc) }}</span>
     </div>
 
     <div class="flex items-center gap-2 text-forest-dark/60">
       <span class="material-symbols-outlined text-[18px] text-deep-teal">
         event
       </span>
-      <span>{{ formatDate(task.deadlineUtc) }}</span>
+      <span>Deadline: {{ formatDate(task.deadlineUtc) }}</span>
     </div>
   </div>
 

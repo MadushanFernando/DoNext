@@ -1,0 +1,19 @@
+<div [formGroup]="formGroup" class="mb-4">
+  <label class="flex items-center gap-3 cursor-pointer select-none">
+    <input
+      type="checkbox"
+      class="w-4 h-4 accent-teal"
+      [formControlName]="controlName"
+    />
+
+    <span class="text-sm text-forest-dark">
+      {{ label }}
+    </span>
+  </label>
+
+  @if (errorMessage) {
+    <p class="text-sm text-red-500 mt-1">
+      {{ errorMessage }}
+    </p>
+  }
+</div>

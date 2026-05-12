@@ -14,7 +14,7 @@ export class SweetAlert {
     timerProgressBar: true,
     color: '#fff',
     customClass: {
-      popup: 'rounded-2xl shadow-xl h-[100px]',
+      popup: 'rounded-2xl shadow-xl h-[120px]',
     },
   });
 

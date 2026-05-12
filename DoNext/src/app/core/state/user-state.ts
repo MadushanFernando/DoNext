@@ -1,5 +1,6 @@
-import { computed, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import { User } from '../services/user/user';
+import { SelectedTask } from './selected-task';
 
 @Injectable({
   providedIn: 'root',
@@ -11,14 +12,15 @@ export class UserState {
 
   readonly hasSession = computed(() => this._isLoggedIn());
 
-  constructor(
-    private userService: User) {}
+  userService = inject(User);
+  selectedTask = inject(SelectedTask);
 
   login(): void {
     this._isLoggedIn.set(true);
   }
 
   logout(): void {
+    this.selectedTask.clear();
     this._isLoggedIn.set(false);
   }
 

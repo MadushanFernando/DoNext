@@ -1,0 +1,88 @@
+<div
+  class="block w-full mb-3 relative overflow-hidden border border-forest-dark/10 bg-white rounded-2xl shadow-sm transition-all duration-300 ease-in-out"
+  [ngClass]="{
+    'h-12': !isExpanded,
+    'h-auto': isExpanded
+  }">
+  <button
+    class="absolute left-0 top-0 h-full w-10 flex items-center justify-center border-r border-forest-dark/10 bg-white hover:bg-teal/5 transition"
+    (click)="toggle()">
+    <span class="material-symbols-outlined text-forest-dark transition-transform duration-300" [ngClass]="{
+        'rotate-0': !isExpanded,
+        'rotate-90': isExpanded
+      }">
+      chevron_right
+    </span>
+  </button>
+
+    @if (isExpanded) {
+      <div class="pl-12 pr-4 py-2 h-full transition-opacity duration-200" [ngClass]="{
+            'opacity-0 pointer-events-none': !isExpanded,
+            'opacity-100': isExpanded
+          }">
+
+        <div class="grid grid-cols-1 gap-3 mb-3">
+          <app-form-input [formGroup]="form" controlName="search" label="Search"
+            placeholder="Search tasks..."></app-form-input>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+          <app-form-select-input [formGroup]="form" controlName="sortBy" label="Sort By" placeholder="Select sort option"
+            [options]="[
+            { label: 'Created Date', value: 0 },
+            { label: 'Name', value: 1 },
+            { label: 'Deadline', value: 2 }
+          ]"></app-form-select-input>
+
+          <div class="flex pb-1">
+            <app-form-check-input [formGroup]="form" controlName="sortByDesc"
+              label="Sort Descending"></app-form-check-input>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+          <app-form-date-input [formGroup]="form" controlName="availableAfterUtc"
+            label="Available After"></app-form-date-input>
+
+          <app-form-date-input [formGroup]="form" controlName="dueBeforeUtc" label="Due Before"></app-form-date-input>
+        </div>
+
+        <div class="flex flex-col md:flex-row gap-4">
+          <app-form-check-input [formGroup]="form" controlName="isCompleted" label="Completed Only"></app-form-check-input>
+
+          <app-form-check-input [formGroup]="form" controlName="isOverdue" label="Overdue Only"></app-form-check-input>
+        </div>
+      </div>
+      <div class="mb-3 flex justify-end pr-2">
+        <button
+            class="clear-button mx-2 !rounded-[4px] !pb-[3px] !w-[110px] !p-0 text-[20px] flex items-center justify-center"
+            (click)="clearFilters()"
+          >
+          Clear
+        </button> 
+        <button
+            class="submit-button !rounded-[4px] !pb-[3px] !w-[110px] !p-0 text-[20px] flex items-center justify-center"
+            (click)="applyFilters()"
+          >
+          Apply
+        </button> 
+      </div>
+    } @else {
+      <div class="pl-12 pr-4 py-3 h-full transition-opacity duration-200" [ngClass]="{
+            'opacity-0 pointer-events-none': isExpanded,
+            'opacity-100': !isExpanded
+          }">
+        @if (hasActiveFilters) {
+          <h2 class="text-md font-semibold text-right text-forest-dark mb-2">
+            Filters Applied
+          </h2>
+        } @else {
+          <h2 class="text-md font-semibold text-right text-forest-dark mb-2">
+            Filters
+          </h2>
+        }
+        
+
+      </div>
+    }
+</div>

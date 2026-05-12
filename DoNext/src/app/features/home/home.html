@@ -1,18 +1,25 @@
 <div class="flex w-full h-screen overflow-hidden">
 
-  <div class="transition-all duration-300 overflow-auto p-4" [ngClass]="{
+  <div class="transition-all duration-300 overflow-auto" [ngClass]="{
       'w-full': !hasRightPanel(),
-      'w-1/3': hasRightPanel()
+      '!md:p-3 md:w-2/4': hasRightPanel(),
+      'p-0 w-0': hasRightPanel(),
+      
     }">
-    <div class="flex justify-between mb-3">
+    <div class="flex justify-between my-3">
       <div>
         <h2 class="text-xl mb-[4px] font-bold">Tasks</h2>
-        <button class="text-md font-medium text-forest-dark hover:text-teal transition" (click)="createTask.enable()">
-          Create
-        </button>
       </div>
-      <app-pagination [page]="page" [totalPages]="totalPages" (pageChange)="onPageChange($event)" />
+
+      <button
+        class="!rounded-[4px] submit-button !w-[50px] !p-0 text-[20px] flex items-center justify-center"
+        (click)="createTask.enable()"
+      >
+        +
+      </button>
+      
     </div>
+    <app-filters (filtersChanged)="onFiltersChanged($event)"></app-filters>
     
     
     <div class="space-y-2">
@@ -21,13 +28,16 @@
       }
     </div>
 
+    <app-pagination [page]="filters.page" [totalPages]="totalPages" (pageChange)="onPageChange($event)" />
+
     
 
   </div>
 
   <div class="transition-all duration-300 overflow-hidden border-l border-forest-dark/10 p-4 relative" [ngClass]="{
     'w-0 opacity-0': !hasRightPanel(),
-    'w-2/3 opacity-100': hasRightPanel()
+    'md:w-full !p-1 opacity-100': hasRightPanel(),
+    'md:w-2/4 opacity-100': hasRightPanel()
   }">
 
     <app-task-details></app-task-details>
