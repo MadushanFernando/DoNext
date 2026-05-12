@@ -1,9 +1,6 @@
-<div
-  class="min-h-screen flex items-center justify-center p-6"
->
-  <div
-    class="w-full max-w-md bg-white border border-gray-200 rounded-2xl shadow-xl p-8"
-  >
+<div class="min-h-screen flex items-center justify-center p-6">
+  <div class="w-full max-w-md bg-white border border-gray-200 rounded-2xl shadow-xl p-8">
+
     <div class="mb-8">
       <h1 class="text-3xl font-bold text-forest-dark">
         Create Account
@@ -14,55 +11,43 @@
       </p>
     </div>
 
-    <form class="space-y-5">
-      <div>
-        <label
-          class="form-label"
-        >
-          Username
-        </label>
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="space-y-5">
 
-        <input
-          type="text"
-          placeholder="Choose a username"
-          class="form-input"
-        />
-      </div>
+      <app-form-input
+        [formGroup]="registerForm"
+        controlName="username"
+        label="Username"
+        placeholder="Choose a username"
+      ></app-form-input>
 
-      <div>
-        <label
-          class="form-label"
-        >
-          Email
-        </label>
+      <app-form-input
+        [formGroup]="registerForm"
+        controlName="email"
+        type="email"
+        label="Email"
+        placeholder="Enter your email"
+      ></app-form-input>
 
-        <input
-          type="email"
-          placeholder="Enter your email"
-          class="form-input"
-        />
-      </div>
+      <app-form-input
+        [formGroup]="registerForm"
+        controlName="password"
+        type="password"
+        label="Password"
+        placeholder="Create a password"
+      ></app-form-input>
 
-      <div>
-        <label
-          class="form-label"
-        >
-          Password
-        </label>
+      <app-form-input
+        [formGroup]="registerForm"
+        controlName="confirmPassword"
+        type="password"
+        label="Confirm Password"
+        placeholder="Confirm your password"
+      ></app-form-input>
 
-        <input
-          type="password"
-          placeholder="Create a password"
-          class="form-input"
-        />
-      </div>
-
-      <button
-        type="submit"
-        class="submit-button"
-      >
+      <button type="submit" class="submit-button">
         Create Account
       </button>
+
     </form>
 
     <div class="mt-6 text-center">
@@ -71,11 +56,12 @@
       </span>
 
       <a
-        routerLink=""
+        routerLink="/login"
         class="text-wine font-semibold ml-1 hover:underline"
       >
         Sign In
       </a>
     </div>
+
   </div>
 </div>

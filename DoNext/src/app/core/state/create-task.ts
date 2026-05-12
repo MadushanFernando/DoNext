@@ -22,12 +22,4 @@ export class CreateTask {
   disable(): void {
     this._isCreateMode.set(false);
   }
-
-  toggle(): void {
-    if (this._isCreateMode()) {
-      this.disable();
-    } else {
-      this.enable();
-    }
-  }
 }

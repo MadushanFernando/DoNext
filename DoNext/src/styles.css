@@ -19,17 +19,17 @@
 }
 
 .submit-button {
-  @apply w-full bg-teal hover:bg-deep-teal text-white font-semibold py-3 rounded-xl transition-all
+  @apply cursor-pointer w-full bg-teal hover:bg-deep-teal text-white font-semibold py-3 rounded-xl transition-all
 }
 
 .clear-button {
-  @apply w-full bg-gray-300 hover:bg-gray-400 text-white font-semibold py-3 rounded-xl transition-all
+  @apply cursor-pointer w-full bg-gray-300 hover:bg-gray-400 text-white font-semibold py-3 rounded-xl transition-all
 }
 
 .complete-button {
-  @apply w-full bg-teal hover:bg-deep-teal text-white font-semibold py-3 rounded-xl transition-all
+  @apply cursor-pointer w-full bg-teal hover:bg-deep-teal text-white font-semibold py-3 rounded-xl transition-all
 }
 
 .delete-button {
-  @apply w-full bg-wine hover:bg-deep-wine text-white font-semibold py-3 rounded-xl transition-all;
+  @apply cursor-pointer w-full bg-wine hover:bg-deep-wine text-white font-semibold py-3 rounded-xl transition-all;
 }

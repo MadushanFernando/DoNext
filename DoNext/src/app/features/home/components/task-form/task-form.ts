@@ -77,6 +77,7 @@ export class TaskForm {
       this.todoTaskService.update(this.selectedTask.selectedTask()!.id, payload).subscribe({
         next: () => {
           this.swal.success('Task updated successfully');
+          this.form.reset();
           this.selectedTask.clear();
         }
       });
@@ -90,6 +91,7 @@ export class TaskForm {
       this.todoTaskService.create(payload).subscribe({
         next: () => {
           this.swal.success('Task created successfully');
+          this.form.reset();
           this.createTask.disable();
         }
       });

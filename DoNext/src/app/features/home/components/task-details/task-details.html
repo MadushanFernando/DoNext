@@ -3,7 +3,7 @@
     'opacity-100 w-full': hasRightPanel()
   }">
   <div class="absolute top-3 right-3 left-3 flex justify-between items-center">
-    <button class="text-md font-medium text-forest-dark hover:text-teal transition" (click)="edit = true">
+    <button class="cursor-pointer text-md font-medium text-forest-dark hover:text-teal transition" (click)="edit = true">
       @if (this.createTask.isCreateMode()) {
         Create
       } @else {
@@ -12,12 +12,12 @@
     </button>
 
     @if (edit) {
-      <button class="text-md w-9 h-8 font-medium text-forest-dark hover:text-wine transition" (click)="edit = false">
+      <button class="cursor-pointer text-md w-9 h-8 font-medium text-forest-dark hover:text-wine transition" (click)="edit = false">
         Cancel
       </button>
     } @else {
       <button
-        class="w-8 h-8 rounded-full flex items-center justify-center text-forest-dark hover:text-wine hover:bg-wine/10 transition"
+        class="cursor-pointer w-8 h-8 rounded-full flex items-center justify-center text-forest-dark hover:text-wine hover:bg-wine/10 transition"
         (click)="close()">
         <span class="material-symbols-outlined text-[18px]">
           close

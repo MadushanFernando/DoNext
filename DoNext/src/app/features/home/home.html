@@ -1,8 +1,8 @@
-<div class="flex w-full h-screen overflow-hidden">
+<div class="flex w-full overflow-hidden mb-2">
 
   <div class="transition-all duration-300 overflow-auto" [ngClass]="{
       'w-full': !hasRightPanel(),
-      '!md:p-3 md:w-2/4': hasRightPanel(),
+      'md:!p-3 md:w-2/4': hasRightPanel(),
       'p-0 w-0': hasRightPanel(),
       
     }">
@@ -34,9 +34,9 @@
 
   </div>
 
-  <div class="transition-all duration-300 overflow-hidden border-l border-forest-dark/10 p-4 relative" [ngClass]="{
+  <div class="transition-all duration-300 overflow-hidden border-l border-forest-dark/10 relative" [ngClass]="{
     'w-0 opacity-0': !hasRightPanel(),
-    'md:w-full !p-1 opacity-100': hasRightPanel(),
+    'w-full !p-1 opacity-100': hasRightPanel(),
     'md:w-2/4 opacity-100': hasRightPanel()
   }">
 
