@@ -4,6 +4,7 @@ using DoNext.DTOs.Users;
 using DoNext.Models;
 using DoNext.Repositories.Users;
 using System.ComponentModel.DataAnnotations;
+using System.Net.Mail;
 using System.Security.Cryptography;
 using System.Text;
 
@@ -20,21 +21,53 @@ namespace DoNext.Services.Users
             _context = context;
         }
 
+        private bool IsStrongPassword(string password)
+        {
+            if (string.IsNullOrWhiteSpace(password))
+                return false;
+
+            bool hasUpper = password.Any(char.IsUpper);
+            bool hasLower = password.Any(char.IsLower);
+            bool hasDigit = password.Any(char.IsDigit);
+            bool hasSpecial = password.Any(ch => !char.IsLetterOrDigit(ch));
+
+            return password.Length >= 8
+                && password.Length <= 16
+                && hasUpper
+                && hasLower
+                && hasDigit
+                && hasSpecial;
+        }
+
         public async Task<Guid> RegisterAsync(CreateUserRequest dto)
         {
+            try
+            {
+                var mailAddress = new MailAddress(dto.Email);
+            }
+            catch
+            {
+                throw new BadRequestException("Email format is invalid");
+            }
+
+            if (dto.Username.Length < 5 || dto.Username.Length > 16)
+                throw new BadRequestException("Username must be between 5 and 16 characters");
+
+            if (dto.Password.Length < 8 || dto.Password.Length > 16)
+                throw new BadRequestException("Password must be between 8 and 16 characters");
+
+            if (!IsStrongPassword(dto.Password))
+                throw new BadRequestException("Password is not strong enough");
+
             var existingUser = await _userRepository.GetByUsernameAsync(dto.Username);
 
             if (existingUser != null)
                 throw new ConflictException("Username is already in use");
 
-
             existingUser = await _userRepository.GetByEmailAsync(dto.Email);
 
             if (existingUser != null)
                 throw new ConflictException("Email is already in use");
-
-            if (dto.Password.Length < 8 || dto.Password.Length > 16)
-                throw new BadRequestException("Password must be between 8 and 16 characters");
 
             var user = new User
             {
