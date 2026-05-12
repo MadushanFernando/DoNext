@@ -19,19 +19,19 @@ namespace DoNext.Data
 
             modelBuilder.Entity<ToDoTask>()
                 .HasOne(t => t.CreatedBy)
-                .WithMany()
+                .WithMany(u => u.CreatedTasks)
                 .HasForeignKey(t => t.CreatedById)
                 .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<ToDoTask>()
                 .HasOne(t => t.ModifiedBy)
-                .WithMany()
+                .WithMany(u => u.ModifiedTasks)
                 .HasForeignKey(t => t.ModifiedById)
                 .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<ToDoTask>()
                 .HasOne(t => t.Owner)
-                .WithMany()
+                .WithMany(u => u.OwnedTasks)
                 .HasForeignKey(t => t.OwnerId)
                 .OnDelete(DeleteBehavior.Restrict);
 

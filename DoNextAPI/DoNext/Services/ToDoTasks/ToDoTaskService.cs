@@ -27,6 +27,11 @@ namespace DoNext.Services.ToDoTasks
                 throw new BadRequestException("Available From must be earlier than Deadline.");
             }
 
+            if (dto.DeadlineUtc.HasValue && dto.DeadlineUtc < DateTime.UtcNow)
+            {
+                throw new BadRequestException("Deadline must be in the future.");
+            }
+
             var task = new ToDoTask
             {
                 Id = Guid.NewGuid(),

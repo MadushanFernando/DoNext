@@ -58,7 +58,7 @@ namespace DoNext.Repositories.ToDoTasks
                     t.Description.Contains(query.Search));
             }
 
-            if (query.Completed != null)
+            if (query.Completed == true)
             {
                 tasksQuery = tasksQuery.Where(t => t.IsCompleted == query.Completed);
             }
@@ -75,7 +75,7 @@ namespace DoNext.Repositories.ToDoTasks
                     t.DeadlineUtc <= query.DueBefore);
             }
 
-            if (query.OverDue)
+            if (query.OverDue == true)
             {
                 tasksQuery = tasksQuery.Where(t =>
                     !t.IsCompleted &&
@@ -83,10 +83,27 @@ namespace DoNext.Repositories.ToDoTasks
                     t.DeadlineUtc < DateTime.UtcNow);
             }
 
+            tasksQuery = query.SortBy switch
+            {
+                ToDoTaskSortBy.Name =>
+                    query.SortDescending
+                        ? tasksQuery.OrderByDescending(t => t.Name)
+                        : tasksQuery.OrderBy(t => t.Name),
+
+                ToDoTaskSortBy.Deadline =>
+                    query.SortDescending
+                        ? tasksQuery.OrderByDescending(t => t.DeadlineUtc)
+                        : tasksQuery.OrderBy(t => t.DeadlineUtc),
+
+                _ =>
+                    query.SortDescending
+                        ? tasksQuery.OrderByDescending(t => t.CreatedAtUtc)
+                        : tasksQuery.OrderBy(t => t.CreatedAtUtc),
+            };
+
             var totalCount = await tasksQuery.CountAsync();
 
             var items = await tasksQuery
-                .OrderByDescending(t => t.CreatedAtUtc)
                 .Skip((query.Page - 1) * query.PageSize)
                 .Take(query.PageSize)
                 .ToListAsync();
