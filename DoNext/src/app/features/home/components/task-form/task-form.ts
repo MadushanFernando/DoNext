@@ -31,7 +31,6 @@ export class TaskForm {
     this.initForm();
 
     if (this.editTask && this.selectedTask.selectedTask()) {
-      console.log('Patching form with selected task:', this.selectedTask.selectedTask());
       this.form.patchValue({
         name: this.selectedTask.selectedTask()!.name,
         description: this.selectedTask.selectedTask()!.description,

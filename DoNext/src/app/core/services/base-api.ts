@@ -88,7 +88,6 @@ export class BaseApi {
   }
 
   private handleError(error: HttpErrorResponse) {
-    console.error('API Error:', error);
     let message = 'Something went wrong';
 
     switch (error.status) {

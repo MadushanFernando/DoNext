@@ -16,9 +16,12 @@
     "@angular/forms": "^20.0.0",
     "@angular/platform-browser": "^20.0.0",
     "@angular/router": "^20.0.0",
+    "@sweetalert2/ngx-sweetalert2": "^14.1.4",
     "@tailwindcss/postcss": "^4.3.0",
+    "ngxsmk-datepicker": "^2.2.13",
     "postcss": "^8.5.14",
     "rxjs": "~7.8.0",
+    "sweetalert2": "^11.26.24",
     "tailwindcss": "^4.3.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
