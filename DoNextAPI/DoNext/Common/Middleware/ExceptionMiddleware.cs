@@ -63,7 +63,7 @@ namespace DoNext.Common.Middleware
             new
             {
                 success = false,
-                error = message
+                message
             });
         }
     }

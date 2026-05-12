@@ -14,7 +14,7 @@
 
         public bool IsCompleted { get; set; }
 
-        public DateTime CompletedOn { get; set; }
+        public DateTime? CompletedOn { get; set; }
 
         public DateTime CreatedAtUtc { get; set; }
 

@@ -32,7 +32,7 @@ namespace DoNext.Migrations
                     b.Property<DateTime?>("AvailableFromUtc")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime>("CompletedOn")
+                    b.Property<DateTime?>("CompletedOn")
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime>("CreatedAtUtc")

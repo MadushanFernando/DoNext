@@ -52,7 +52,7 @@ namespace DoNext.Controllers
         {
             await HttpContext.SignOutAsync("CookieAuth");
 
-            return Ok("Logged out successfully");
+            return Ok();
         }
 
         [Authorize]
