@@ -1,7 +1,8 @@
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams } from '@angular/common/http';
 import { inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { catchError, Observable, throwError } from 'rxjs';
 import { Injectable } from '@angular/core';
+import { SweetAlert } from '../../shared/services/sweet-alert';
 
 
 @Injectable({
@@ -12,16 +13,31 @@ export class BaseApi {
 
   protected baseUrl = 'https://localhost:7153/api';
 
+  constructor(private swal: SweetAlert) {
+
+  }
+
   protected get<T>(
     endpoint: string,
     params?: Record<string, any>,
-    headers?: HttpHeaders
+    headers?: HttpHeaders,
+    showError: boolean = true
   ): Observable<T> {
-    return this.http.get<T>(`${this.baseUrl}/${endpoint}`, {
-      params: this.buildParams(params),
-      headers,
-      withCredentials: true,
-    });
+    return this.http
+      .get<T>(`${this.baseUrl}/${endpoint}`, {
+        params: this.buildParams(params),
+        headers,
+        withCredentials: true,
+      })
+      .pipe(
+        catchError((error) => {
+          if (showError) {
+            return this.handleError(error);
+          }
+
+          return throwError(() => error);
+        })
+      );
   }
 
   protected post<T>(
@@ -32,7 +48,8 @@ export class BaseApi {
     return this.http.post<T>(`${this.baseUrl}/${endpoint}`, body, {
       headers,
       withCredentials: true,
-    });
+    })
+      .pipe(catchError((error) => this.handleError(error)));
   }
 
   protected put<T>(
@@ -43,7 +60,8 @@ export class BaseApi {
     return this.http.put<T>(`${this.baseUrl}/${endpoint}`, body, {
       headers,
       withCredentials: true,
-    });
+    })
+      .pipe(catchError((error) => this.handleError(error)));
   }
 
   protected patch<T>(
@@ -54,7 +72,8 @@ export class BaseApi {
     return this.http.patch<T>(`${this.baseUrl}/${endpoint}`, body, {
       headers,
       withCredentials: true,
-    });
+    })
+      .pipe(catchError((error) => this.handleError(error)));
   }
 
   protected delete<T>(
@@ -64,7 +83,57 @@ export class BaseApi {
     return this.http.delete<T>(`${this.baseUrl}/${endpoint}`, {
       headers,
       withCredentials: true,
-    });
+    })
+      .pipe(catchError((error) => this.handleError(error)));
+  }
+
+  private handleError(error: HttpErrorResponse) {
+    console.error('API Error:', error);
+    let message = 'Something went wrong';
+
+    switch (error.status) {
+
+      case 0:
+        message = 'Unable to connect to server';
+        break;
+
+      case 400:
+        message = message || 'Bad request';
+        break;
+
+      case 401:
+        message = 'Unauthorized access';
+        break;
+
+      case 403:
+        message = 'Access denied';
+        break;
+
+      case 404:
+        message = 'Resource not found';
+        break;
+
+      case 500:
+        message = 'Internal server error';
+        break;
+    }
+
+    if (error.error) {
+      if (typeof error.error === 'string') {
+        message = error.error;
+      }
+
+      else if (error.error.message) {
+        message = error.error.message;
+      }
+
+      else if (error.error.title) {
+        message = error.error.title;
+      }
+    }
+    this.swal.error(message);
+
+    return throwError(() => error);
   }
 
   private buildParams(params?: Record<string, any>): HttpParams {

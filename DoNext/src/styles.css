@@ -4,7 +4,28 @@
 @theme {
   --color-white: #fff;
   --color-wine: #93032E;
+  --color-deep-wine: #750224;
   --color-teal: #009F93;
   --color-deep-teal: #037171;
   --color-forest-dark: #03312E;
+}
+
+.form-label {
+  @apply block text-sm font-medium text-forest-dark mb-2;
+}
+
+.form-input {
+  @apply w-full rounded-xl border border-gray-300 px-4 py-3 outline-none transition-all focus:border-teal focus:ring-4 focus:ring-teal/10;
+}
+
+.submit-button {
+  @apply w-full bg-teal hover:bg-deep-teal text-white font-semibold py-3 rounded-xl transition-all
+}
+
+.complete-button {
+  @apply w-full bg-teal hover:bg-deep-teal text-white font-semibold py-3 rounded-xl transition-all
+}
+
+.delete-button {
+  @apply w-full bg-wine hover:bg-deep-wine text-white font-semibold py-3 rounded-xl transition-all;
 }

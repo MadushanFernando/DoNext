@@ -1,0 +1,130 @@
+@if (task()) {
+
+<div class="h-full w-full flex flex-col gap-6">
+
+  <div class="bg-white border border-forest-dark/10 rounded-2xl p-6 shadow-sm">
+
+    <div class="flex justify-between items-start gap-4 mb-5">
+
+      <div class="flex-1 min-w-0">
+        <h1 class="text-2xl font-bold text-forest-dark">
+          {{ task()?.name }}
+        </h1>
+
+        <p class="text-sm text-forest-dark/70 mt-2 leading-relaxed">
+          {{ task()?.description }}
+        </p>
+      </div>
+
+      <span class="text-xs font-medium px-3 py-1 rounded-full bg-teal/10 text-teal whitespace-nowrap">
+        {{ task()?.isCompleted ? 'Completed' : 'Active' }}
+      </span>
+
+    </div>
+
+    <div class="flex flex-wrap gap-5 text-sm">
+
+      <div class="flex items-center gap-2 text-forest-dark/60">
+        <span class="material-symbols-outlined text-[18px] text-teal">
+          calendar_today
+        </span>
+        <span>{{ task()?.availableFromUtc | date:'mediumDate' }}</span>
+      </div>
+
+      <div class="flex items-center gap-2 text-forest-dark/60">
+        <span class="material-symbols-outlined text-[18px] text-deep-teal">
+          event
+        </span>
+        <span>{{ task()?.deadlineUtc | date:'mediumDate' }}</span>
+      </div>
+
+      <div class="flex items-center gap-2 text-forest-dark/60">
+        <span class="material-symbols-outlined text-[18px] text-wine">
+          schedule
+        </span>
+        <span>
+          Created {{ task()?.createdAtUtc | date:'mediumDate' }}
+        </span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+    <div class="bg-white border border-forest-dark/10 rounded-2xl p-5">
+      <h3 class="text-sm font-semibold text-forest-dark mb-3">
+        Owner
+      </h3>
+
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-teal/10 flex items-center justify-center text-teal font-semibold">
+          {{ task()?.ownerName?.charAt(0)?.toUpperCase() }}
+        </div>
+
+        <div class="text-sm text-forest-dark/70">
+          {{ task()?.ownerName }}
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white border border-forest-dark/10 rounded-2xl p-5">
+      <h3 class="text-sm font-semibold text-forest-dark mb-3">
+        Created By
+      </h3>
+
+      <div class="flex items-center gap-3">
+        <div
+          class="w-10 h-10 rounded-full bg-deep-teal/10 flex items-center justify-center text-deep-teal font-semibold">
+          {{ task()?.createdByName?.charAt(0)?.toUpperCase() }}
+        </div>
+
+        <div class="text-sm text-forest-dark/70">
+          {{ task()?.createdByName }}
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bg-white border border-forest-dark/10 rounded-2xl p-5">
+
+    <h3 class="text-sm font-semibold text-forest-dark mb-3">
+      Status
+    </h3>
+
+    <div class="flex items-center gap-3 text-sm text-forest-dark/70">
+
+      <span class="w-2 h-2 rounded-full" [ngClass]="task()?.isCompleted ? 'bg-teal' : 'bg-wine'"></span>
+
+      <span>
+        {{ task()?.isCompleted ? 'Completed Task' : 'In Progress' }}
+      </span>
+
+    </div>
+
+    @if (task()?.completedOn) {
+      <div class="mt-2 text-xs text-forest-dark/50">
+        Completed on {{ task()?.completedOn | date:'medium' }}
+      </div>
+    }
+
+  </div>
+
+  <button
+    class="complete-button"
+    (click)="complete()"
+  >
+    Mark As Completed
+  </button>
+
+  <button
+    class="delete-button"
+    (click)="delete()"
+  >
+    Delete
+  </button>
+
+</div>
+
+}

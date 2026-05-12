@@ -1,0 +1,31 @@
+<div class="flex items-center justify-center gap-2">
+
+  <button
+    class="px-3 rounded-xl text-forest-dark disabled:opacity-40"
+    (click)="goTo(page - 1)"
+    [disabled]="page === 1"
+  >
+    Prev
+  </button>
+
+  <select
+    class="px-3 py-1 rounded-xl border border-forest-dark/20 text-forest-dark focus:outline-none focus:ring-2 focus:ring-teal/30"
+    [value]="page"
+    (change)="goTo($event)"
+  >
+    @for (p of pages; track p) {
+      <option [value]="p">
+        Page {{ p }}
+      </option>
+    }
+  </select>
+  
+  <button
+    class="px-3 rounded-xl text-forest-dark disabled:opacity-40"
+    (click)="goTo(page + 1)"
+    [disabled]="page === totalPages"
+  >
+    Next
+  </button>
+
+</div>

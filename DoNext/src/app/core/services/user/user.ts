@@ -36,7 +36,7 @@ export class User extends BaseApi {
 
   me(): Observable<UserResponse> {
     return this.get<UserResponse>(
-      `${this.endpoint}/me`
+      `${this.endpoint}/me`, undefined, undefined, false
     );
   }
 }

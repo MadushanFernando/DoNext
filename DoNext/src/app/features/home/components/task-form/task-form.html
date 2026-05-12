@@ -1,0 +1,54 @@
+<div class="h-full w-full flex flex-col gap-6">
+
+  <!-- HEADER -->
+  <div class="py-6 ">
+
+    <div class="flex justify-between items-center">
+
+      <h1 class="text-xl font-bold text-forest-dark">
+        {{ editTask ? 'Edit Task' : 'Create Task' }}
+      </h1>
+
+    </div>
+
+  </div>
+
+  <!-- FORM -->
+  <form [formGroup]="form" class="flex flex-col gap-4">
+
+    <app-form-input
+      [formGroup]="form"
+      controlName="name"
+      label="Task Name"
+      placeholder="Enter task name"
+    ></app-form-input>
+
+    <app-form-textarea-input
+      [formGroup]="form"
+      controlName="description"
+      label="Description"
+      placeholder="Enter task description"
+    ></app-form-textarea-input>
+
+    <app-form-date-input
+      [formGroup]="form"
+      controlName="availableFromUtc"
+      label="Available From"
+    ></app-form-date-input>
+
+    <app-form-date-input
+      [formGroup]="form"
+      controlName="deadlineUtc"
+      label="Deadline"
+    ></app-form-date-input>
+
+  </form>
+
+  <button
+    class="submit-button"
+    (click)="submit()"
+  >
+    {{ editTask ? 'Update' : 'Create' }}
+  </button>
+
+</div>

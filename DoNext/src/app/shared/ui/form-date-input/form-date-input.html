@@ -1,0 +1,22 @@
+<div [formGroup]="formGroup" class="mb-4">
+
+  @if (label) {
+    <label class="form-label">
+      {{ label }}
+    </label>
+  }
+
+  <input
+    type="date"
+    class="form-input"
+    [formControlName]="controlName"
+    [attr.placeholder]="placeholder"
+  />
+
+  @if (errorMessage) {
+    <p class="text-sm text-red-500 mt-1">
+      {{ errorMessage }}
+    </p>
+  }
+
+</div>

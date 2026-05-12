@@ -1,1 +1,37 @@
-<p>home works!</p>
+<div class="flex w-full h-screen overflow-hidden">
+
+  <div class="transition-all duration-300 overflow-auto p-4" [ngClass]="{
+      'w-full': !hasRightPanel(),
+      'w-1/3': hasRightPanel()
+    }">
+    <div class="flex justify-between mb-3">
+      <div>
+        <h2 class="text-xl mb-[4px] font-bold">Tasks</h2>
+        <button class="text-md font-medium text-forest-dark hover:text-teal transition" (click)="createTask.enable()">
+          Create
+        </button>
+      </div>
+      <app-pagination [page]="page" [totalPages]="totalPages" (pageChange)="onPageChange($event)" />
+    </div>
+    
+    
+    <div class="space-y-2">
+      @for (task of tasks; track task.id) {
+      <app-task-card [task]="task" (click)="selectTask(task)"></app-task-card>
+      }
+    </div>
+
+    
+
+  </div>
+
+  <div class="transition-all duration-300 overflow-hidden border-l border-forest-dark/10 p-4 relative" [ngClass]="{
+    'w-0 opacity-0': !hasRightPanel(),
+    'w-2/3 opacity-100': hasRightPanel()
+  }">
+
+    <app-task-details></app-task-details>
+
+  </div>
+
+</div>

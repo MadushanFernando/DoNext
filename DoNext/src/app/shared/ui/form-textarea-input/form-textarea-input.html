@@ -1,0 +1,22 @@
+<div [formGroup]="formGroup" class="mb-4">
+
+  @if (label) {
+    <label class="form-label">
+      {{ label }}
+    </label>
+  }
+
+  <textarea
+    class="form-input resize-none"
+    [formControlName]="controlName"
+    [placeholder]="placeholder"
+    [rows]="rows"
+  ></textarea>
+
+  @if (errorMessage) {
+    <p class="text-sm text-red-500 mt-1">
+      {{ errorMessage }}
+    </p>
+  }
+
+</div>

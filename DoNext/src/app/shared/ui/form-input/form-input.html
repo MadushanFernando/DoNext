@@ -1,0 +1,17 @@
+<div [formGroup]="formGroup" class="mb-4">
+  @if (label) {
+  <label class="form-label">
+    {{ label }}
+  </label>
+  }
+
+
+  <input [type]="type" [placeholder]="placeholder" class="form-input" [formControlName]="controlName" />
+
+  @if (errorMessage) {
+  <p class="text-sm text-red-500 mt-1">
+    {{ errorMessage }}
+  </p>
+  }
+
+</div>
